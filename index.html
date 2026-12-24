@@ -55,7 +55,7 @@ a{color:#1A1A1A}a:hover{color:#D7232E}
 </div>
 <div style="position: relative; display: flex; align-items: center">
 <span class="aa-name" style="font-family: 'Playfair Display', serif; font-style: italic; font-size: 48px; line-height: 1.1; letter-spacing: -0.01em; color: #1A1A1A; transition: color 0.3s">Art Allergy</span>
-<button hidden type="button" id="aa-mute" aria-label="Unmute sound" aria-pressed="false" style="position: absolute; left: 100%; margin-left: 12px; width: 44px; height: 44px; border: 0; background: transparent; color: #D7232E; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<button type="button" id="aa-mute" aria-label="Unmute sound" aria-pressed="false" style="position: absolute; left: 100%; margin-left: 12px; width: 44px; height: 44px; border: 0; background: transparent; color: #D7232E; display: none; align-items: center; justify-content: center; cursor: pointer">
 <svg class="aa-ic-muted" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.7.7 0 0 0-1.203-.49l-3.244 3.244H4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h2.553l3.244 3.244a.7.7 0 0 0 1.203-.49z"></path><line x1="22" x2="16" y1="9" y2="15"></line><line x1="16" x2="22" y1="9" y2="15"></line></svg>
 <svg class="aa-ic-on" style="display:none" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.7.7 0 0 0-1.203-.49l-3.244 3.244H4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h2.553l3.244 3.244a.7.7 0 0 0 1.203-.49z"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
 </button>
@@ -327,7 +327,7 @@ class ArtAllergyLogo {
   paintMute() {
     const b = document.getElementById('aa-mute');
     if (!b) return;
-    b.hidden = !this.state.speaker;
+    b.style.display = this.state.speaker ? 'flex' : 'none';
     b.setAttribute('aria-label', this.state.muted ? 'Unmute sound' : 'Mute sound');
     b.setAttribute('aria-pressed', String(!this.state.muted));
     b.querySelector('.aa-ic-muted').style.display = this.state.muted ? '' : 'none';
